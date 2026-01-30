@@ -1,11 +1,6 @@
 const express = require('express');
 const app = express();
 
-app.get('/', (req, res) => {
-  res.render('home.ejs', {restaurant: RESTAURANT}); 
-});
-
-
 const RESTAURANT = {
   name: 'The Green Byte Bistro',
   isOpen: true,
@@ -55,6 +50,13 @@ const RESTAURANT = {
   ]
 }
 
+// routes
+
+app.get('/', (req, res) => {
+  res.render('home.ejs', {restaurant: RESTAURANT}); 
+});
+
+
 app.get('/menu', (req, res) => {
   res.render('menu.ejs', {
     menu: RESTAURANT.menu, 
@@ -70,9 +72,8 @@ app.get('/menu/:category', (req, res) => {
   }); 
 
   res.render('category.ejs', {
-    category: menuCategory, 
-    menuItems: menuItems, 
-    restaurant: RESTAURANT
+    menu: menuItems, 
+    categoryName: menuCategory, 
   }); 
 }); 
 

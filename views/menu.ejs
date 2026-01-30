@@ -6,14 +6,15 @@
   <title>Menu</title>
 </head>
 <body>
-      <%- include('./partials/nav') %>
+  <%- include('./partials/nav') %>
   <h1>Full Menu</h1>
-  <ul>
+  <div>
     <% menu.forEach((item) => { %>
-        <li>
-            <%= item.name %><%=item.price %><%= item.rating %><%= item.details %>
-        </li>
+        <h3><%= item.name %></h3>
+        <p>Price: £<%=item.price%> 
+        <p>Rating: <%= item.rating %></p>
+        <p><%= item.details%></p>
     <% }); %>
-  </ul>
+  </div>
 </body>
 </html>
